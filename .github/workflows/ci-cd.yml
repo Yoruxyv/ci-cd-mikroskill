@@ -23,7 +23,8 @@ jobs:
       - name: Smoke test
         run: |
           docker run -d --name smoke -p 8080:8080 myapp:${{ github.sha }}
-          curl --retry 15 --retry-connrefused --retry-delay 2 -f http://localhost:8080/health
+          trap 'docker logs smoke || true; docker rm -f smoke || true' EXIT
+          curl --retry 15 --retry-all-errors --retry-delay 2 --connect-timeout 3 --max-time 5 -fsS http://127.0.0.1:8080/health
       - name: Save image
         run: docker save -o image.tar myapp:${{ github.sha }}
       - name: Scan vulnerabilities
