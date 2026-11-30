@@ -1,5 +1,9 @@
 # Praktikum CI/CD Container
 
+> [!NOTE]
+> This is an academic project created to fulfill a university
+> coursework requirement. It is intended for educational
+> purposes, not production use or active open-source development.
 Repository ini merupakan hasil pengerjaan Modul 11 mata kuliah Pengembangan dan Operasi di Universitas Mikroskil.
 
 Praktikum ini bertujuan untuk memahami implementasi Continuous Integration (CI), Continuous Delivery (CD), deployment otomatis, serta mekanisme rollback pada aplikasi berbasis container.
